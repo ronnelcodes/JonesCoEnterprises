@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact | JonesyCo Enterprises</title><link rel="stylesheet" href="assets/css/styles.css"><link rel="icon" href="assets/images/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-192x192.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0D1326"></head><body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand brand-logo-link" href="index.html" aria-label="JonesyCo Enterprises home"><img class="brand-logo" src="assets/images/jonesyco-primary-logo.png" alt="JonesyCo Enterprises"></a>
+    <button class="menu-button" aria-label="Open navigation" aria-expanded="false">Menu</button>
+    <nav class="nav-links" aria-label="Main navigation"><a href="index.html" >Home</a>
+<a href="companies.html" >Companies</a>
+<a href="about.html" >About</a>
+<a href="approach.html" >Our Approach</a>
+<a href="contact.html" aria-current="page">Contact</a></nav>
+  </div>
+</header><main>
+<section class="page-hero"><div class="container"><div class="eyebrow">Contact</div><h1>Start with JonesyCo.</h1><p>Use this form for corporate, partnership, media or general JonesyCo inquiries. Customer-specific requests should ultimately be directed to the appropriate portfolio company.</p></div></section>
+<section class="section"><div class="container split"><div><div class="eyebrow">General Inquiries</div><h2>How can we help?</h2><p class="section-copy">This form is configured for Netlify Forms, so form submissions can be captured after you deploy the site to Netlify.</p></div>
+<form class="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="contact"><p hidden><label>Do not fill this out: <input name="bot-field"></label></p>
+<div class="form-row"><label>First name<input name="first-name" autocomplete="given-name" required></label><label>Last name<input name="last-name" autocomplete="family-name" required></label></div>
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+<label>Inquiry type<select name="inquiry-type"><option>General inquiry</option><option>Business partnership</option><option>Media</option><option>Vendor</option><option>Other</option></select></label>
+<label>Message<textarea name="message" required></textarea></label>
+<button class="button dark" type="submit">Send inquiry</button>
+</form></div></section></main>
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand brand-logo-link footer-logo-link" href="index.html" aria-label="JonesyCo Enterprises home"><img class="brand-logo footer-logo" src="assets/images/jonesyco-primary-logo.png" alt="JonesyCo Enterprises"></a>
+      <p style="margin-top:18px;max-width:460px">A founder-led portfolio of distinct ventures built around service, creativity, experiences and community impact.</p>
+      <small>© <span data-year></span> JonesyCo Enterprises. All rights reserved.</small>
+    </div>
+    <div><strong>Explore</strong><div class="footer-links" style="margin-top:12px"><a href="companies.html">Companies</a><a href="about.html">About</a><a href="approach.html">Our Approach</a></div></div>
+    <div><strong>Connect</strong><div class="footer-links" style="margin-top:12px"><a href="contact.html">Contact</a></div></div>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body></html>
