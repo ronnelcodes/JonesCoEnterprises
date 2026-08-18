@@ -206,7 +206,7 @@ button:focus-visible{
 .brand-showcase-copy .brand-link:hover{color:var(--heritage-gold)}
 .brand-showcase[data-brand="phoenix"] .brand-showcase-logo{background:linear-gradient(145deg,#11101a,#261336)}
 .brand-showcase[data-brand="teejaye"] .brand-showcase-logo{background:linear-gradient(145deg,#f8fbfb,#eef4f5)}
-.brand-showcase[data-brand="rj"] .brand-showcase-logo{background:linear-gradient(145deg,#121421,#201330)}
+.brand-showcase[data-brand="rj"] .brand-showcase-logo{background:linear-gradient(145deg,#ffffff,#eeeaf3)}
 .brand-showcase[data-brand="ronn"] .brand-showcase-logo{background:linear-gradient(145deg,#fff8ec,#edf8fb)}
 .brand-showcase[data-brand="silver"] .brand-showcase-logo{background:linear-gradient(145deg,#f7f7f7,#e8ebef)}
 .brand-showcase[data-brand="scented"] .brand-showcase-logo{background:linear-gradient(145deg,#fffdf8,#f4ead8)}
