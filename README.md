@@ -19,8 +19,7 @@
 - No build tools or frameworks required
 
 ## Customize before launch
-- Add each portfolio brand's official logo.
-- Add brand website/social links.
+- Add social links if desired.
 - Replace the short founder bio and add a professional founder image.
 - Add a custom domain when desired.
 
@@ -47,3 +46,14 @@ The supplied palette board is stored at `assets/images/jonesyco-color-palette.pn
 
 ## Logo
 The official primary horizontal JonesyCo logo is included at `assets/images/jonesyco-primary-logo.png` and is used in the site header and footer.
+
+## Portfolio logos
+The official logos for all six JonesyCo ventures are included in `assets/images/` and are displayed on the homepage and Companies page.
+
+## Live business websites
+- Ronn Voyage: https://www.ronnvoyage.com
+- RJ Visuals: https://www.rjvisuals.online
+- Teejaye Deloach: https://www.teejayedeloach.com
+- Silver State Notary Co.: https://www.silverstatenc.com
+- The Scented Gent LV: https://www.scentedgentlv.com
+- Phoenix Pride Project: https://www.phoenixprideproject.org
