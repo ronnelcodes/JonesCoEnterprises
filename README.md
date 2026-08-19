@@ -57,3 +57,14 @@ The official logos for all six JonesyCo ventures are included in `assets/images/
 - Silver State Notary Co.: https://www.silverstatenc.com
 - The Scented Gent LV: https://www.scentedgentlv.com
 - Phoenix Pride Project: https://www.phoenixprideproject.org
+
+## Business history
+- RJ Visuals: established 2013; originally Ronnel Jones Photography, then Ron Jon Photography
+- The Scented Gent LV: established 2016; originally Ronnel's Scenty, then Sin City Scents and Waxes
+- Ronn Voyage: established 2022
+- Silver State Notary Co.: established 2023
+- Teejaye Deloach: launched 2024
+- Phoenix Pride Project: planned launch 2028
+
+## JonesyCo contact
+- Email: hello@jonesycoent.com
