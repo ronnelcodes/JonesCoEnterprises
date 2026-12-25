@@ -1,5 +1,5 @@
-/impact https://impact.jonesycoent.com/ 302!
-/impact/* https://impact.jonesycoent.com/:splat 302!
+/impact https://impact.jonesycoent.com/ 302
+/impact/* https://impact.jonesycoent.com/:splat 302
 /companies.html /brands/ 301
 /companies /brands/ 301
 /approach.html /divisions/ 301
