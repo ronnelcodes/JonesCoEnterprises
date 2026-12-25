@@ -29,3 +29,7 @@ if(filters.length){
     groups.forEach(group=>{group.hidden=value!=='all'&&group.dataset.divisionGroup!==value;});
   }));
 }
+
+if(location.hostname.endsWith('.pages.dev')){
+  document.querySelectorAll('[data-impact-link]').forEach(link=>{link.href='https://jonesco-impact.pages.dev/';});
+}

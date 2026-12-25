@@ -17,14 +17,16 @@ Platform: Cloudflare Pages, static HTML, CSS, and JavaScript. No build command. 
 
 Old paths /companies.html and /approach.html redirect to /brands/ and /divisions/.
 
+## JonesyCo Impact
+The impact/ directory is a separate Cloudflare Pages project (jonesco-impact)
+intended for impact.jonesycoent.com. The main project redirects /impact/* to
+that subdomain so impact content is not served under the main domain.
+
 ## Brand architecture
 Eight JonesyCo brands across four divisions: Creative and Media; Travel and Experiences;
 Technology, Business, and Professional Services; and Consumer Products and Lifestyle.
 Corporate and Shared Services is the parent backbone. Divisions are management categories,
-not separate companies. Phoenix Pride Project is an independent nonprofit in planning,
-separate from JonesyCo ownership and governance.
-
-Tagline: Creativity. Community. Impact.
+not separate companies. Community impact content lives on the JonesyCo Impact subdomain. Tagline: Creativity. Community. Impact.
 Short promise: Welcomed. Seen. Well cared for.
 
 ## Contact form
