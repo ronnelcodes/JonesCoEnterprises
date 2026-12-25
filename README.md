@@ -1,70 +1,45 @@
-# JonesyCo Enterprises Static Website
+# JonesyCo Enterprises Website
 
-## Deploy to Netlify
-1. Unzip this folder.
-2. Sign into Netlify.
-3. Create a new site and drag this entire folder into Netlify's manual deploy area, or push it to GitHub and import the repository.
-4. Netlify will publish the site at a `your-site-name.netlify.app` address.
-5. In Netlify, rename the site to `jonesyco` if that site name is available.
+Parent company website for JonesyCo Enterprises, Las Vegas, Nevada.
+Live site: https://jonesycoent.com
+Platform: Cloudflare Pages, static HTML, CSS, and JavaScript. No build command. Output root.
 
-## Included
-- Responsive HTML/CSS/JavaScript site
-- Home
-- Companies
-- About
-- Our Approach
-- Contact
-- Netlify Forms-ready contact form
-- netlify.toml security headers
-- No build tools or frameworks required
+## Pages
+- Home: /
+- About: /about/
+- Divisions: /divisions/
+- Brands: /brands/
+- Values: /values/
+- Founder: /founder/
+- Contact: /contact/
+- Privacy: /privacy/
+- Terms: /terms/
 
-## Customize before launch
-- Add social links if desired.
-- Replace the short founder bio and add a professional founder image.
-- Add a custom domain when desired.
+Old paths /companies.html and /approach.html redirect to /brands/ and /divisions/.
 
-## File structure
-- index.html
-- companies.html
-- about.html
-- approach.html
-- contact.html
-- assets/css/styles.css
-- assets/js/main.js
-- assets/images/
-- netlify.toml
+## JonesyCo Impact
+The impact/ directory is a separate Cloudflare Pages project (jonesco-impact)
+intended for impact.jonesycoent.com. The main project redirects /impact/* to
+that subdomain so impact content is not served under the main domain.
 
-## Official color palette
-- Jonesy Gold: #D99A2E
-- Heritage Gold: #B87312
+## Brand architecture
+Eight JonesyCo brands across four divisions: Creative and Media; Travel and Experiences;
+Technology, Business, and Professional Services; and Consumer Products and Lifestyle.
+Corporate and Shared Services is the parent backbone. Divisions are management categories,
+not separate companies. Community impact content lives on the JonesyCo Impact subdomain. Tagline: Creativity. Community. Impact.
+Short promise: Welcomed. Seen. Well cared for.
+
+## Contact form
+The form posts to /api/contact, a Cloudflare Pages Function. It validates Turnstile,
+stores submissions in the CONTACT_DB D1 database, and emails a notification using
+server configured environment variables. Secrets are never stored in this repo.
+
+Public contact: office@jonesycoent.com
+
+## Palette
 - Royal Purple: #6A2CA0
 - Midnight Navy: #0D1326
-- Pearl Gray: #F2F2F2
+- Royal Gold: #D99A2E
+- Antique Gold: #B87312
+- Platinum: #F2F2F2
 - Pure White: #FFFFFF
-
-The supplied palette board is stored at `assets/images/jonesyco-color-palette.png`.
-
-## Logo
-The official primary horizontal JonesyCo logo is included at `assets/images/jonesyco-primary-logo.png` and is used in the site header and footer.
-
-## Portfolio logos
-The official logos for all six JonesyCo ventures are included in `assets/images/` and are displayed on the homepage and Companies page.
-
-## Live business websites
-- Ronn Voyage: https://www.ronnvoyage.com
-- RJ Visuals: https://www.rjvisuals.online
-- Teejaye Deloach: https://www.teejayedeloach.com
-- Silver State Notary Co.: https://www.silverstatenc.com
-- The Scented Gent LV: https://www.scentedgentlv.com
-- Phoenix Pride Project: https://www.phoenixprideproject.org
-
-## Business history
-- RJ Visuals: established 2013; originally Ronnel Jones Photography, then Ron Jon Photography
-- The Scented Gent LV: established 2016; originally Ronnel's Scenty, then Sin City Scents and Waxes
-- Ronn Voyage: established 2022
-- Silver State Notary Co.: established 2023
-- Teejaye Deloach: launched 2024
-- Phoenix Pride Project: planned launch 2028
-
-## JonesyCo contact
-- Email: hello@jonesycoent.com
