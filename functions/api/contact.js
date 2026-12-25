@@ -1,8 +1,9 @@
-const allowedHosts = new Set(['jonesycoent.com','www.jonesycoent.com','jonescoenterprises.pages.dev','cloudflare-migration.jonescoenterprises.pages.dev']);
-const types = new Set(['General inquiry','Business partnership','Media','Vendor','Other']);
+const allowedHosts = new Set(['jonesycoent.com','www.jonesycoent.com','jonescoenterprises.pages.dev']);
+function hostAllowed(hostname){return allowedHosts.has(hostname)||hostname.endsWith('.jonescoenterprises.pages.dev');}
+const types = new Set(['General','Partnership','Media','Collaboration','Brand question']);
 const MAX_BODY = 65536;
 function page(status, title, message, reference = '') {
-  return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' | JonesyCo Enterprises</title><link rel="stylesheet" href="/assets/css/styles.css"><link rel="icon" href="/assets/images/favicon.ico"></head><body><header class="site-header"><div class="container nav"><a class="brand brand-logo-link" href="/"><img class="brand-logo" src="/assets/images/jonesyco-primary-logo.png" alt="JonesyCo Enterprises"></a></div></header><main><section class="page-hero"><div class="container"><div class="eyebrow">Contact</div><h1>'+title+'</h1><p>'+message+'</p>'+(reference?'<p>Reference: '+reference+'</p>':'')+'<p><a class="button" href="/contact.html">Return to contact</a></p></div></section></main><footer class="footer"><div class="container"><a href="mailto:hello@jonesycoent.com">hello@jonesycoent.com</a></div></footer></body></html>',{status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'}});
+  return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' | JonesyCo Enterprises</title><link rel="stylesheet" href="/assets/css/overhaul.css"><link rel="icon" href="/assets/images/favicon.ico"></head><body><header class="site-header"><div class="wrap nav"><a class="brand-link" href="/"><span class="brand-plate"><img src="/assets/images/jonesyco-primary-logo.png" alt="JonesyCo Enterprises"></span></a></div></header><main><section class="page-hero"><div class="wrap"><div class="eyebrow">Contact</div><h1>'+title+'</h1><p>'+message+'</p>'+(reference?'<p>Reference: '+reference+'</p>':'')+'<p><a class="button gold" href="/contact/">Return to contact</a></p></div></section></main><footer class="footer"><div class="wrap"><a href="mailto:office@jonesycoent.com">office@jonesycoent.com</a></div></footer></body></html>',{status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'}});
 }
 function failure(status, message) { return page(status,'Message not sent',message); }
 function clean(form, key, max) {
@@ -30,15 +31,15 @@ export async function onRequest(context) {
   const {request,env} = context;
   if (request.method !== 'POST') return failure(405,'Please submit the contact form.');
   const url = new URL(request.url);
-  if (!allowedHosts.has(url.hostname) || (request.headers.get('Origin') && request.headers.get('Origin') !== url.origin)) return failure(403,'Invalid request origin.');
+  if (!hostAllowed(url.hostname) || (request.headers.get('Origin') && request.headers.get('Origin') !== url.origin)) return failure(403,'Invalid request origin.');
   if (!env.CONTACT_DB || !env.TURNSTILE_SECRET_KEY) return failure(503,'The form is temporarily unavailable. Please email us directly.');
   if (!request.headers.get('Content-Type')?.toLowerCase().startsWith('application/x-www-form-urlencoded')) return failure(415,'Please use the contact form.');
-  let firstName,lastName,email,type,message,token;
+  let firstName,lastName,email,type,brand,message,token;
   try {
     const form = await readBody(request);
     if (form.get('bot-field')) return failure(403,'Invalid request.');
     firstName=clean(form,'first-name',100); lastName=clean(form,'last-name',100);
-    email=clean(form,'email',254); type=clean(form,'inquiry-type',60); message=clean(form,'message',5000); token=clean(form,'cf-turnstile-response',2048);
+    email=clean(form,'email',254); type=clean(form,'inquiry-type',60); brand=clean(form,'brand-or-division',120); message=clean(form,'message',5000); token=clean(form,'cf-turnstile-response',2048);
     if (!firstName || !lastName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !types.has(type) || !message || !token) throw new Error('Invalid fields');
   } catch { return failure(400,'Please check the required fields and complete the security check before trying again.'); }
   try {
@@ -52,16 +53,16 @@ export async function onRequest(context) {
   const id = crypto.randomUUID();
   const configured = Boolean(env.CF_ACCOUNT_ID && env.CF_EMAIL_API_TOKEN && env.NOTIFY_EMAIL && env.EMAIL_FROM);
   try {
-    const write = await env.CONTACT_DB.prepare('INSERT INTO contact_requests (id,created_at,first_name,last_name,email,inquiry_type,message,email_status) VALUES (?,?,?,?,?,?,?,?)').bind(id,new Date().toISOString(),firstName,lastName,email,type,message,configured?'pending':'not_configured').run();
+    const write = await env.CONTACT_DB.prepare('INSERT INTO contact_requests (id,created_at,first_name,last_name,email,inquiry_type,message,email_status) VALUES (?,?,?,?,?,?,?,?)').bind(id,new Date().toISOString(),firstName,lastName,email,type,'Brand or division: '+brand+'\n\n'+message,configured?'pending':'not_configured').run();
     if (!write.success) throw new Error('Write failed');
   } catch { return failure(503,'Your message could not be saved. Please try again or email us directly.'); }
-  if (configured) context.waitUntil(sendNotification(env,{id,firstName,lastName,email,type,message}));
+  if (configured) context.waitUntil(sendNotification(env,{id,firstName,lastName,email,type,brand,message}));
   return page(201,'Thank you for contacting JonesyCo.','Your message has been received. Our team will review it and get back to you.',id);
 }
 async function sendNotification(env,s) {
   let status = 'failed';
   try {
-    const text = ['A new JonesyCo contact request has been submitted.','Reference: '+s.id,'Name: '+s.firstName+' '+s.lastName,'Email: '+s.email,'Type: '+s.type,'Message: '+s.message,'This request is also saved in the private JonesyCo D1 database.'].join('\n');
+    const text = ['A new JonesyCo contact request has been submitted.','Reference: '+s.id,'Name: '+s.firstName+' '+s.lastName,'Email: '+s.email,'Type: '+s.type,'Brand or division: '+s.brand,'Message: '+s.message,'This request is also saved in the private JonesyCo D1 database.'].join('\n');
     const response = await fetch('https://api.cloudflare.com/client/v4/accounts/'+encodeURIComponent(env.CF_ACCOUNT_ID)+'/email/sending/send',{method:'POST',headers:{'Authorization':'Bearer '+env.CF_EMAIL_API_TOKEN,'Content-Type':'application/json'},body:JSON.stringify({from:env.EMAIL_FROM,to:[env.NOTIFY_EMAIL],subject:'JonesyCo: New contact request',text}),signal:AbortSignal.timeout(15000)});
     if (response.ok && (await response.json()).success === true) status='accepted';
   } catch { /* Preserve the submission and avoid logging customer data. */ }
