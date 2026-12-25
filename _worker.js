@@ -1,8 +1,8 @@
 // JonesyCo main site worker (Pages advanced mode).
 // Routes are limited by _routes.json to /impact, /impact/*, and /api/*.
 // Impact content lives on its own subdomain and Pages project. Any request
-// for /impact on the main domain redirects there so Phoenix Pride Project
-// is only mentioned under impact.jonesycoent.com.
+// for /impact on the main domain redirects there. Independent initiative
+// mentions belong only under impact.jonesycoent.com.
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
