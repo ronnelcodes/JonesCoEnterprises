@@ -1,18 +1,9 @@
 // JonesyCo main site worker (Pages advanced mode).
-// Routes are limited by _routes.json to /impact, /impact/*, and /api/*.
-// Impact content lives on its own subdomain and Pages project. Any request
-// for /impact on the main domain redirects there. Independent initiative
-// mentions belong only under impact.jonesycoent.com.
+// Routes are limited by _routes.json to /api/*. Everything else is static,
+// including the Impact page at /impact/.
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname === '/impact' || url.pathname.startsWith('/impact/')) {
-      const rest = url.pathname.replace(/^\/impact\/?/, '');
-      const base = url.hostname.endsWith('.pages.dev')
-        ? 'https://jonesco-impact.pages.dev/'
-        : 'https://impact.jonesycoent.com/';
-      return Response.redirect(base + rest + url.search, 302);
-    }
     if (url.pathname === '/api/contact') {
       return handleContact({ request, env, waitUntil: (p) => ctx.waitUntil(p) });
     }

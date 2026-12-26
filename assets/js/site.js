@@ -33,4 +33,3 @@ filters.forEach(button=>button.addEventListener('click',()=>{
   filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
   document.querySelectorAll('[data-division-group]').forEach(g=>{g.hidden=button.dataset.filter!=='all'&&g.dataset.divisionGroup!==button.dataset.filter;});
 }));
-if(location.hostname.endsWith('.pages.dev'))document.querySelectorAll('[data-impact-link]').forEach(a=>{a.href='https://jonesco-impact.pages.dev/';});
