@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/impact", "/impact/*", "/api/*"],
+  "include": ["/api/*"],
   "exclude": []
 }

@@ -11,6 +11,7 @@ Platform: Cloudflare Pages, static HTML, CSS, and JavaScript. No build command. 
 - Brands: /brands/
 - Values: /values/
 - Founder: /founder/
+- Impact: /impact/
 - Contact: /contact/
 - Privacy: /privacy/
 - Terms: /terms/
@@ -18,16 +19,20 @@ Platform: Cloudflare Pages, static HTML, CSS, and JavaScript. No build command. 
 Old paths /companies.html and /approach.html redirect to /brands/ and /divisions/.
 
 ## JonesyCo Impact
-The impact/ directory is a separate Cloudflare Pages project (jonesco-impact)
-intended for impact.jonesycoent.com. The main project redirects /impact/* to
-that subdomain so impact content is not served under the main domain.
+Impact is a page of this site at /impact/. The old address, impact.jonesycoent.com,
+is a separate Cloudflare Pages project (jonesco-impact) that builds from the impact/
+directory. impact/_redirects sends its visitors to https://jonesycoent.com/impact/.
 
 ## Brand architecture
 Eight JonesyCo brands across four divisions: Creative and Media; Travel and Experiences;
 Technology, Business, and Professional Services; and Consumer Products and Lifestyle.
 Corporate and Shared Services is the parent backbone. Divisions are management categories,
-not separate companies. Community impact content lives on the JonesyCo Impact subdomain. Tagline: Creativity. Community. Impact.
+not separate companies. Community impact content lives at /impact/. Tagline: Creativity. Community. Impact.
 Short promise: Welcomed. Seen. Well cared for.
+
+## Design and photography
+Styles: assets/css/site.css. Script: assets/js/site.js. Fonts are self-hosted in assets/fonts.
+Photo sources and licenses are listed in PHOTO-CREDITS.md.
 
 ## Contact form
 The form posts to /api/contact, a Cloudflare Pages Function. It validates Turnstile,

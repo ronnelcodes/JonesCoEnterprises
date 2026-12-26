@@ -1,18 +1,9 @@
 // JonesyCo main site worker (Pages advanced mode).
-// Routes are limited by _routes.json to /impact, /impact/*, and /api/*.
-// Impact content lives on its own subdomain and Pages project. Any request
-// for /impact on the main domain redirects there. Independent initiative
-// mentions belong only under impact.jonesycoent.com.
+// Routes are limited by _routes.json to /api/*. Everything else is static,
+// including the Impact page at /impact/.
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname === '/impact' || url.pathname.startsWith('/impact/')) {
-      const rest = url.pathname.replace(/^\/impact\/?/, '');
-      const base = url.hostname.endsWith('.pages.dev')
-        ? 'https://jonesco-impact.pages.dev/'
-        : 'https://impact.jonesycoent.com/';
-      return Response.redirect(base + rest + url.search, 302);
-    }
     if (url.pathname === '/api/contact') {
       return handleContact({ request, env, waitUntil: (p) => ctx.waitUntil(p) });
     }
@@ -25,7 +16,7 @@ function hostAllowed(hostname){return allowedHosts.has(hostname)||hostname.endsW
 const types = new Set(['General','Partnership','Media','Collaboration','Brand question']);
 const MAX_BODY = 65536;
 function page(status, title, message, reference = '') {
-  return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' | JonesyCo Enterprises</title><link rel="stylesheet" href="/assets/css/overhaul.css"><link rel="icon" href="/assets/images/favicon.ico"></head><body><header class="site-header"><div class="wrap nav"><a class="brand-link" href="/"><span class="brand-plate"><img src="/assets/images/jonesyco-primary-logo.png" alt="JonesyCo Enterprises"></span></a></div></header><main><section class="page-hero"><div class="wrap"><div class="eyebrow">Contact</div><h1>'+title+'</h1><p>'+message+'</p>'+(reference?'<p>Reference: '+reference+'</p>':'')+'<p><a class="button gold" href="/contact/">Return to contact</a></p></div></section></main><footer class="footer"><div class="wrap"><a href="mailto:office@jonesycoent.com">office@jonesycoent.com</a></div></footer></body></html>',{status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'}});
+  return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' | JonesyCo Enterprises</title><link rel="stylesheet" href="/assets/css/site.css"><link rel="icon" href="/assets/images/favicon.ico"></head><body><header class="site-header"><div class="wrap nav"><span></span><a class="logo" href="/"><img src="/assets/images/logos/jonesyco-primary.webp" alt="JonesyCo Enterprises home"></a></div></header><main class="section"><div class="wrap"><h1>'+title+'</h1><p class="lede" style="margin-top:20px">'+message+'</p>'+(reference?'<p>Reference: '+reference+'</p>':'')+'<div class="actions"><a class="button" href="/contact/">Return to contact</a></div></div></main><footer class="footer on-dark"><div class="wrap"><a href="mailto:office@jonesycoent.com">office@jonesycoent.com</a></div></footer></body></html>',{status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'}});
 }
 function failure(status, message) { return page(status,'Message not sent',message); }
 function clean(form, key, max) {
