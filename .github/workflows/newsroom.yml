@@ -1,0 +1,26 @@
+name: Build newsroom
+# Rebuilds the newsroom pages when a story changes on main.
+on:
+  push:
+    branches: [main]
+    paths: ['content/newsroom/**']
+permissions:
+  contents: write
+concurrency: newsroom
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-newsroom.mjs
+      - name: Save the built pages
+        run: |
+          git add -A newsroom index.html sitemap.xml
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build newsroom"
+          git push

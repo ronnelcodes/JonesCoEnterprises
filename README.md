@@ -12,6 +12,7 @@ Platform: Cloudflare Pages, static HTML, CSS, and JavaScript. No build command. 
 - Values: /values/
 - Founder: /founder/
 - Impact: /impact/
+- Newsroom: /newsroom/
 - Contact: /contact/
 - Privacy: /privacy/
 - Terms: /terms/
@@ -22,6 +23,11 @@ Old paths /companies.html and /approach.html redirect to /brands/ and /divisions
 Impact is a page of this site at /impact/. The old address, impact.jonesycoent.com,
 is a separate Cloudflare Pages project (jonesco-impact) that builds from the impact/
 directory. impact/_redirects sends its visitors to https://jonesycoent.com/impact/.
+
+## Newsroom
+Stories are text files in content/newsroom. See the README there for how to post one.
+The build script writes /newsroom/, the homepage news section, the RSS feed, and the sitemap.
+GitHub runs it when a story changes on main.
 
 ## Brand architecture
 Eight JonesyCo brands across four divisions: Creative and Media; Travel and Experiences;

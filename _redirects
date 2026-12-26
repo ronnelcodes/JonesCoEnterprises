@@ -5,3 +5,5 @@
 /about.html /about/ 301
 /contact.html /contact/ 301
 /index.html / 301
+/content/* /newsroom/ 302
+/scripts/* /newsroom/ 302
