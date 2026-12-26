@@ -29,6 +29,10 @@ Corporate and Shared Services is the parent backbone. Divisions are management c
 not separate companies. Community impact content lives on the JonesyCo Impact subdomain. Tagline: Creativity. Community. Impact.
 Short promise: Welcomed. Seen. Well cared for.
 
+## Design and photography
+Styles: assets/css/site.css. Script: assets/js/site.js. Fonts are self-hosted in assets/fonts.
+Photo sources and licenses are listed in PHOTO-CREDITS.md.
+
 ## Contact form
 The form posts to /api/contact, a Cloudflare Pages Function. It validates Turnstile,
 stores submissions in the CONTACT_DB D1 database, and emails a notification using
