@@ -106,3 +106,13 @@ a{color:inherit}:focus-visible{outline:3px solid var(--purple);outline-offset:3p
  .strip strong{padding-right:16px}.strip a{padding-inline:16px 4px}.reel{height:min(58vh,440px)}.tiles{display:grid;grid-template-columns:1fr}.tile,.tile:nth-child(n){grid-column:auto}
  .values,.footer-top,.brand,.form-row{grid-template-columns:1fr}.columns{columns:1}.shelf-head{align-items:start;flex-direction:column}.poster{flex-basis:72vw}.facts>div{grid-template-columns:1fr;gap:2px}.brand-top img{height:72px;max-width:110px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Impact site, moved pages and page not found */
+.stories-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(36px,4vw,56px) var(--gap)}
+.stories-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;margin-bottom:16px}.stories-grid img[src*=closeted]{object-fit:contain;background:var(--navy)}
+.stories-grid p{color:var(--muted);margin-top:8px}.stories-grid .thread{color:var(--navy)}
+.initiative-logo{background:#fff;border-radius:6px;display:grid;place-items:center;padding:clamp(28px,5vw,72px)}.initiative-logo img{max-height:420px;width:auto}
+.notice-page{min-height:56vh;display:grid;align-items:center}.notice-page .lede{margin-top:20px}
+.footer-end p{max-width:80ch}
+@media(max-width:1000px){.stories-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.stories-grid{grid-template-columns:1fr}}

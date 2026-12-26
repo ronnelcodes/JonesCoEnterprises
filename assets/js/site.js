@@ -1,6 +1,7 @@
 document.documentElement.classList.add('js');
 const nav=document.querySelector('.nav'),menu=document.querySelector('.menu-button');
 if(menu)menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close':'Menu';});
+if(nav&&menu)nav.addEventListener('click',e=>{if(e.target.closest('.nav-side a')&&nav.classList.contains('open'))menu.click();});
 document.querySelectorAll('[data-year]').forEach(el=>{el.textContent=new Date().getFullYear();});
 
 // Hero reel: changes every 7 seconds until paused. Starts paused for reduced motion.
