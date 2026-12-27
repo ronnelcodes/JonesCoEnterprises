@@ -9,7 +9,8 @@ image_alt: A person walking uphill across a desert ridge toward the rising sun
 image_position: 50% 60%
 link: https://official3p.pages.dev
 link_text: Join the founding community
-published: false
+featured: true
+published: true
 ---
 Phoenix Pride Project is still taking shape, and its new website says so plainly. It also makes sure anyone who needs help today can find it.
 

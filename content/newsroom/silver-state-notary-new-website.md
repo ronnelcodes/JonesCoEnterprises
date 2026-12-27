@@ -9,7 +9,7 @@ image_alt: A hand signing a printed document with a fountain pen
 image_position: 60% 30%
 link: https://silverstatenc.com
 link_text: Estimate your fees
-published: false
+published: true
 ---
 Needing a notary usually comes with two questions: what will it cost, and what do I bring? The new Silver State Notary Co. website answers both near the top of the page.
 

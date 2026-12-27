@@ -9,7 +9,7 @@ image_alt: A painter loading a brush from a palette thick with color
 image_position: 50% 60%
 link: https://vibevision.pages.dev
 link_text: Meet the collective
-published: false
+published: true
 ---
 Six bands of color run across the new Vibe & Vision Collective website, one for each creative discipline: literary, visual, digital, film, performance, and fashion.
 

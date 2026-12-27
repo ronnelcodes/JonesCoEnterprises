@@ -9,7 +9,6 @@ image_alt: A cruise ship deck at sunset over open water
 image_position: 70% 50%
 link: https://www.ronnvoyage.com
 link_text: Plan a trip
-featured: true
 published: true
 ---
 "Where are you thinking of going?" is the first thing the new Ronn Voyage website asks. Visitors can choose Disney, a cruise, Hawaii, Las Vegas, or a resort. "Not sure yet" is a fine answer too.
