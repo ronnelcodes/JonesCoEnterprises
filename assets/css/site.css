@@ -130,3 +130,6 @@ a{color:inherit}:focus-visible{outline:3px solid var(--purple);outline-offset:3p
 .footer.flush{margin-top:0}
 @media(max-width:1000px){.news-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.news-grid,.story-grid{grid-template-columns:1fr}.story aside{order:2}}
+
+/* Product category, such as "Email marketing platform" */
+.brand .kind,.stories-grid .kind{color:var(--navy);font-weight:600;margin:4px 0 0}.footer-end nav{flex-wrap:wrap;gap:4px 24px}

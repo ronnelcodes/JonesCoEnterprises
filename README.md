@@ -16,6 +16,7 @@ Platform: Cloudflare Pages, static HTML, CSS, and JavaScript. No build command. 
 - Contact: /contact/
 - Privacy: /privacy/
 - Terms: /terms/
+- Staff intranet: /staff/ (sign-in required, hidden from search engines)
 
 Old paths /companies.html and /approach.html redirect to /brands/ and /divisions/.
 
@@ -46,6 +47,23 @@ stores submissions in the CONTACT_DB D1 database, and emails a notification usin
 server configured environment variables. Secrets are never stored in this repo.
 
 Public contact: office@jonesycoent.com
+
+## Staff intranet
+Staff sign in at /staff/ to read announcements, guides, work links, brand standards, and the staff list.
+Administrators post content and manage people from inside the site.
+
+This repository is public. Staff content, names, and keys never go in it. Content is stored in the
+D1 database (STAFF_DB if bound, otherwise CONTACT_DB) in tables that start with staff_, which the
+site creates by itself. The API is the last section of _worker.js. It only answers on jonesycoent.com.
+
+First setup, once:
+1. In Cloudflare Pages, open the project, then Settings, then Variables and Secrets.
+2. For Production, add a Secret named STAFF_SETUP_KEY with a long random value (20 characters or more).
+3. Redeploy, open /staff/, and create the first administrator.
+4. Delete STAFF_SETUP_KEY. Setup stays closed once an administrator exists.
+
+To add someone: People, Add a person, then send them the link. Links work once and expire in 7 days.
+When someone leaves: People, Turn off access. This signs them out right away.
 
 ## Palette
 - Royal Purple: #6A2CA0
