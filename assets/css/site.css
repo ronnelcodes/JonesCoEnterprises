@@ -133,3 +133,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--purple);outline-offset:3p
 
 /* Product category, such as "Email marketing platform" */
 .brand .kind,.stories-grid .kind{color:var(--navy);font-weight:600;margin:4px 0 0}.footer-end nav{flex-wrap:wrap;gap:4px 24px}
+
+/* Thank-you page after the contact form */
+.sent{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}.sent .lede{margin-top:16px}.sent h2{font-size:clamp(1.5rem,2.2vw,2rem);margin-top:clamp(28px,3.4vw,44px)}.sent>div>p+p{margin-top:14px}.sent ol{padding-left:1.3em;margin-top:14px;max-width:58ch;list-style:decimal}.sent li{margin-top:10px;padding-left:6px;overflow-wrap:anywhere}.sent li a,.sent>div>p a{color:var(--purple)}.sent .actions{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.sent-card{background:#fff;border-top:4px solid var(--gold);border-radius:6px;padding:clamp(22px,2.6vw,36px)}.sent-card h2{margin-top:0}.sent-card dt{color:var(--muted);margin-top:18px}.sent-card dd{margin:0;font-weight:600}@media(max-width:800px){.sent{grid-template-columns:minmax(0,1fr)}}

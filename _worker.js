@@ -16,10 +16,21 @@ const allowedHosts = new Set(['jonesycoent.com','www.jonesycoent.com','jonescoen
 function hostAllowed(hostname){return allowedHosts.has(hostname)||hostname.endsWith('.jonescoenterprises.pages.dev');}
 const types = new Set(['General','Partnership','Media','Collaboration','Brand question']);
 const MAX_BODY = 65536;
-function page(status, title, message, reference = '') {
-  return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' | JonesyCo Enterprises</title><link rel="stylesheet" href="/assets/css/site.css?v=20261226"><link rel="icon" href="/assets/images/favicon.ico"></head><body><header class="site-header"><div class="wrap nav"><span></span><a class="logo" href="/"><img src="/assets/images/logos/jonesyco-primary.webp" alt="JonesyCo Enterprises home"></a></div></header><main class="section"><div class="wrap"><h1>'+title+'</h1><p class="lede" style="margin-top:20px">'+message+'</p>'+(reference?'<p>Reference: '+reference+'</p>':'')+'<div class="actions"><a class="button" href="/contact/">Return to contact</a></div></div></main><footer class="footer on-dark"><div class="wrap"><a href="mailto:office@jonesycoent.com">office@jonesycoent.com</a></div></footer></body></html>',{status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'}});
+const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+// Brands someone can ask about, with their own website when they have one.
+const BRANDS_ASKED = {'JonesyCo Enterprises':'','Creative and Media':'','RJ Visuals':'https://www.rjvisuals.online','Teejaye Deloach':'https://www.teejayedeloach.com','The Reader Room':'','Vibe & Vision Collective':'','Travel and Experiences':'','Ronn Voyage':'https://www.ronnvoyage.com','Technology, Business, and Professional Services':'','JonesyCo Mail':'https://jonesyco-mail.pages.dev','Silver State Notary Co.':'https://www.silverstatenc.com','Consumer Products and Lifestyle':'','The Scented Gent LV':'https://www.scentedgentlv.com'};
+// Puts a message inside the contact page's own header and footer, so it always matches the site.
+async function page(env, url, status, title, main) {
+  let html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title></title><link rel="stylesheet" href="/assets/css/site.css?v=20261226b"></head><body><main></main></body></html>';
+  try { const r = await env.ASSETS.fetch(new Request(new URL('/contact/', url))); if (r.ok) html = await r.text(); } catch { /* Use the plain page. */ }
+  html = html.replace(/<title>[^]*?<\/title>/, () => '<title>' + title + ' | JonesyCo Enterprises</title><meta name="robots" content="noindex">').replace(/<link rel="canonical"[^>]*>/, '').replace(/<script src="https:\/\/challenges[^]*?<\/script>/, '').replace(/<main[^]*<\/main>/, () => '<main id="main">' + main + '</main>');
+  return new Response(html, {status, headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'}});
 }
-function failure(status, message) { return page(status,'Message not sent',message); }
+const failure = (env, url, status, message) => page(env, url, status, 'Message not sent', '<section class="section pearl"><div class="wrap sent"><div><h1>Your message was not sent.</h1><p class="lede">' + message + '</p><p>Use your browser’s back button to keep what you typed, or email <a href="mailto:office@jonesycoent.com">office@jonesycoent.com</a>.</p><div class="actions"><a class="button" href="/contact/">Return to the form</a></div></div></div></section>');
+function thanks(env, url, v) {
+  const site = BRANDS_ASKED[v.brand], known = site !== undefined;
+  return page(env, url, 201, 'Thank you', '<section class="section pearl"><div class="wrap sent"><div><h1>Thank you' + (v.first ? ', ' + esc(v.first) : '') + '.</h1><p class="lede">Your message is with us.</p><h2>What happens next</h2><ol><li>We read every message.</li><li>If yours needs a response, we write to <strong>' + esc(v.email) + '</strong>. Check your spam folder if you are expecting one.</li>' + (site ? '<li>For anything urgent about ' + esc(v.brand) + ', <a href="' + site + '">its own website</a> is the fastest route.</li>' : '') + '</ol><div class="actions"><a class="button" href="/newsroom/">Read the Newsroom</a><a class="link" href="/">Back to the home page</a></div></div><div class="sent-card"><h2>What you sent</h2><dl><dt>Inquiry</dt><dd>' + esc(v.type) + '</dd>' + (known ? '<dt>About</dt><dd>' + esc(v.brand) + '</dd>' : '') + '</dl></div></div></section>');
+}
 function clean(form, key, max) {
   const values = form.getAll(key);
   if (values.length !== 1 || values[0].length > max) throw new Error('Invalid field');
@@ -43,35 +54,37 @@ async function readBody(request) {
 }
 async function handleContact(context) {
   const {request,env} = context;
-  if (request.method !== 'POST') return failure(405,'Please submit the contact form.');
   const url = new URL(request.url);
-  if (!hostAllowed(url.hostname) || (request.headers.get('Origin') && request.headers.get('Origin') !== url.origin)) return failure(403,'Invalid request origin.');
-  if (!env.CONTACT_DB || !env.TURNSTILE_SECRET_KEY) return failure(503,'The form is temporarily unavailable. Please email us directly.');
-  if (!request.headers.get('Content-Type')?.toLowerCase().startsWith('application/x-www-form-urlencoded')) return failure(415,'Please use the contact form.');
-  let firstName,lastName,email,type,brand,message,token;
+  if (request.method !== 'POST') return failure(env,url,405,'Please use the contact form.');
+  if (!hostAllowed(url.hostname) || (request.headers.get('Origin') && request.headers.get('Origin') !== url.origin)) return failure(env,url,403,'Invalid request origin.');
+  if (!env.CONTACT_DB || !env.TURNSTILE_SECRET_KEY) return failure(env,url,503,'The form is temporarily unavailable. Please email us directly.');
+  if (!request.headers.get('Content-Type')?.toLowerCase().startsWith('application/x-www-form-urlencoded')) return failure(env,url,415,'Please use the contact form.');
+  let firstName_,lastName,email,type,brand,message,token;
   try {
     const form = await readBody(request);
-    if (form.get('bot-field')) return failure(403,'Invalid request.');
-    firstName=clean(form,'first-name',100); lastName=clean(form,'last-name',100);
+    if (form.get('bot-field')) return failure(env,url,403,'Invalid request.');
+    firstName_=clean(form,'first-name',100); lastName=clean(form,'last-name',100);
     email=clean(form,'email',254); type=clean(form,'inquiry-type',60); brand=clean(form,'brand-or-division',120); message=clean(form,'message',5000); token=clean(form,'cf-turnstile-response',2048);
-    if (!firstName || !lastName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !types.has(type) || !message || !token) throw new Error('Invalid fields');
-  } catch { return failure(400,'Please check the required fields and complete the security check before trying again.'); }
+    if (!firstName_ || !lastName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !types.has(type) || !message || !token) throw new Error('Invalid fields');
+  } catch { return failure(env,url,400,'Please check the required fields and complete the security check before trying again.'); }
   try {
     const body = new URLSearchParams({secret:env.TURNSTILE_SECRET_KEY,response:token});
     const ip = request.headers.get('CF-Connecting-IP'); if (ip) body.set('remoteip',ip);
     const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body,signal:AbortSignal.timeout(10000)});
-    if (!response.ok) return failure(503,'Security verification is temporarily unavailable. Please try again.');
+    if (!response.ok) return failure(env,url,503,'Security verification is temporarily unavailable. Please try again.');
     const result = await response.json();
-    if (result.success !== true || result.hostname !== url.hostname || result.action !== 'contact') return failure(403,'Security verification failed. Please return to the form and try again.');
-  } catch { return failure(503,'Security verification is temporarily unavailable. Please try again.'); }
+    if (result.success !== true || result.hostname !== url.hostname || result.action !== 'contact') return failure(env,url,403,'Security verification failed. Please return to the form and try again.');
+  } catch { return failure(env,url,503,'Security verification is temporarily unavailable. Please try again.'); }
   const id = crypto.randomUUID();
   const configured = Boolean(env.CF_ACCOUNT_ID && env.CF_EMAIL_API_TOKEN && env.NOTIFY_EMAIL && env.EMAIL_FROM);
   try {
-    const write = await env.CONTACT_DB.prepare('INSERT INTO contact_requests (id,created_at,first_name,last_name,email,inquiry_type,message,email_status) VALUES (?,?,?,?,?,?,?,?)').bind(id,new Date().toISOString(),firstName,lastName,email,type,'Brand or division: '+brand+'\n\n'+message,configured?'pending':'not_configured').run();
+    const write = await env.CONTACT_DB.prepare('INSERT INTO contact_requests (id,created_at,first_name,last_name,email,inquiry_type,message,email_status) VALUES (?,?,?,?,?,?,?,?)').bind(id,new Date().toISOString(),firstName_,lastName,email,type,'Brand or division: '+brand+'\n\n'+message,configured?'pending':'not_configured').run();
     if (!write.success) throw new Error('Write failed');
-  } catch { return failure(503,'Your message could not be saved. Please try again or email us directly.'); }
-  if (configured) context.waitUntil(sendNotification(env,{id,firstName,lastName,email,type,brand,message}));
-  return page(201,'Thank you for contacting JonesyCo.','Your message has been received. Our team will review it and get back to you.',id);
+  } catch { return failure(env,url,503,'Your message could not be saved. Please try again or email us directly.'); }
+  if (configured) context.waitUntil(sendNotification(env,{id,firstName:firstName_,lastName,email,type,brand,message}));
+  context.waitUntil(autoReply(env,{db:env.CONTACT_DB,table:'contact_requests',to:email,first:firstName(firstName_),address:'office@jonesycoent.com',who:'our office',brand:'JonesyCo Enterprises',site:'https://jonesycoent.com/',subject:'We have your message',dark:'#0D1326',accent:'#D99A2E',ink:'#0D1326',pale:'#F2F2F2',sign:'JonesyCo Enterprises',
+    lines:['Thank you for contacting JonesyCo. Your message arrived, and we will read it.','We write back when a message needs a response. For a specific service, that brand’s own website is usually the fastest route.'],rows:[['Inquiry',type],['About',BRANDS_ASKED[brand] !== undefined ? brand : '']]}));
+  return thanks(env,url,{first:firstName(firstName_),email,type,brand});
 }
 async function sendNotification(env,s) {
   let status = 'failed';
@@ -81,6 +94,35 @@ async function sendNotification(env,s) {
     if (response.ok && (await response.json()).success === true) status='accepted';
   } catch { /* Preserve the submission and avoid logging customer data. */ }
   try { await env.CONTACT_DB.prepare('UPDATE contact_requests SET email_status=?,email_sent_at=? WHERE id=?').bind(status,status==='accepted'?new Date().toISOString():null,s.id).run(); } catch { /* Keep the original saved submission. */ }
+}
+
+// Automatic "I got your message" email to the person who filled in a form.
+// It never repeats anything they typed except a plain first name and choices from fixed lists,
+// so the form cannot be used to send someone else's words. At most one goes to an address per hour.
+// Uses the same Cloudflare settings as the notification email. Set AUTO_REPLY to off to stop it.
+const replyEsc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const firstName = name => { const n = String(name || '').trim().split(/\s+/)[0] || ''; return /^[\p{L}\p{M}'’-]{1,30}$/u.test(n) ? n : ''; };
+const niceDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '') && !Number.isNaN(Date.parse(s)) ? new Date(s + 'T12:00:00Z').toLocaleDateString('en-US', {timeZone:'UTC',weekday:'long',month:'long',day:'numeric',year:'numeric'}) : '';
+const niceTime = s => { const m = /^([01]\d|2[0-3]):([0-5]\d)/.exec(s || ''); return m ? ((+m[1] % 12) || 12) + ':' + m[2] + (+m[1] < 12 ? ' AM' : ' PM') : ''; };
+async function autoReply(env, m) {
+  if (String(env.AUTO_REPLY || '').toLowerCase() === 'off' || !env.TURNSTILE_SECRET_KEY || !env.CF_ACCOUNT_ID || !env.CF_EMAIL_API_TOKEN || !env.EMAIL_FROM) return 'off';
+  try {
+    // m.table is a fixed name from our own code, never user input.
+    const recent = await m.db.prepare(`SELECT COUNT(*) AS n FROM ${m.table} WHERE lower(email)=? AND created_at>?`).bind(m.to.toLowerCase(), new Date(Date.now() - 3600e3).toISOString()).first();
+    if (recent.n > 1) return 'skipped';
+    // Send from the public address when its domain is the one set up for sending. Otherwise send from EMAIL_FROM and point replies at the public address.
+    const configured = /<([^>]+)>/.exec(env.EMAIL_FROM)?.[1] || env.EMAIL_FROM.trim(), domain = a => a.split('@')[1]?.toLowerCase();
+    const address = m.address && domain(m.address) === domain(configured) ? m.address : configured;
+    const hello = m.first ? `Hi ${m.first},` : 'Hello,', rows = (m.rows || []).filter(r => r[1]);
+    const foot = m.address ? 'This is an automatic reply so you know your message arrived. Reply to it to reach ' + m.who + '.' : 'This is an automatic reply so you know your message arrived. Replies to it are not read, so please use the contact form on the website.';
+    const ignore = 'If you did not send this, you can ignore it.';
+    const text = [hello, '', ...m.lines.flatMap(l => [l, '']), ...rows.map(r => r[0] + ': ' + r[1]), ...(rows.length ? [''] : []), m.sign, m.site, '', foot + ' ' + ignore].join('\n');
+    const html = `<!doctype html><html lang="en"><body style="margin:0;background:${m.pale};padding:24px 12px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:${m.ink}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff"><tr><td style="background:${m.dark};color:#ffffff;padding:20px 28px;font-size:20px;font-weight:bold">${replyEsc(m.brand)}</td></tr><tr><td style="height:5px;background:${m.accent};font-size:0;line-height:0">&nbsp;</td></tr><tr><td style="padding:28px"><p style="margin:0 0 16px">${replyEsc(hello)}</p>${m.lines.map(l => `<p style="margin:0 0 16px">${replyEsc(l)}</p>`).join('')}${rows.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 20px">${rows.map(r => `<tr><td style="padding:9px 12px 9px 0;border-top:1px solid #d9d9d9;width:120px;vertical-align:top">${replyEsc(r[0])}</td><td style="padding:9px 0;border-top:1px solid #d9d9d9;font-weight:bold;vertical-align:top">${replyEsc(r[1])}</td></tr>`).join('')}</table>` : ''}<p style="margin:0">${replyEsc(m.sign)}<br><a href="${m.site}" style="color:${m.ink}">${m.site.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></p></td></tr><tr><td style="padding:16px 28px 24px;border-top:1px solid #d9d9d9;font-size:13px">${replyEsc(foot)} ${ignore}</td></tr></table></td></tr></table></body></html>`;
+    const r = await fetch('https://api.cloudflare.com/client/v4/accounts/' + encodeURIComponent(env.CF_ACCOUNT_ID) + '/email/sending/send', {method:'POST',headers:{Authorization:'Bearer ' + env.CF_EMAIL_API_TOKEN,'Content-Type':'application/json'},body:JSON.stringify({from:{address,name:m.brand},to:m.to,...(m.address ? {reply_to:m.address} : {}),subject:m.subject,text,html}),signal:AbortSignal.timeout(15000)});
+    const status = r.ok ? 'sent' : 'failed ' + r.status + ' ' + JSON.stringify(((await r.json().catch(() => ({}))).errors || []).map(e => [e.code, e.message])).slice(0, 200);
+    console.log('auto_reply', status); // Shown in the Cloudflare logs. Contains no customer details.
+    return status;
+  } catch { console.log('auto_reply', 'failed'); return 'failed'; }
 }
 
 // ---------------------------------------------------------------------------
