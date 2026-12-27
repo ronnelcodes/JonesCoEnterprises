@@ -9,7 +9,8 @@ image_alt: A sofa in warm evening light beside a floor lamp
 image_position: 50% 60%
 link: https://www.scentedgentlv.com
 link_text: Find your scent
-published: false
+featured: true
+published: true
 ---
 "Take your time" is one of the first things visitors read on the new website for The Scented Gent LV. There are no countdowns and no pop-ups.
 
