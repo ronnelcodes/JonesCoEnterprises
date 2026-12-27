@@ -3,7 +3,6 @@ title: Teejaye Deloach puts seven stories on one shelf
 date: 2026-12-26
 category: Books
 brand: Teejaye Deloach
-featured: true
 summary: The romance author's redesigned website opens with every book in view, whether it is out, in progress, or planned.
 image: /assets/images/photos/teejaye-deloach.webp
 image_alt: Romance author Teejaye Deloach smiling beside a bookshelf
