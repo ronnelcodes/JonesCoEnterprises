@@ -11,7 +11,7 @@ link: https://www.ronnvoyage.com
 link_text: Visit Ronn Voyage
 published: true
 ---
-Ronn Voyage is the JonesyCo travel brand, led from Las Vegas by travel advisor Ronnel Jones. It focuses on Disney vacations, cruises, Hawaii, and Las Vegas, along with custom getaways.
+Ronn Voyage is the JonesyCo travel brand, led from Las Vegas by Ronnel Jones, an independent travel advisor affiliated with Main Street Travel. It focuses on Disney vacations, cruises, Hawaii, and Las Vegas, along with custom getaways.
 
 Every trip follows the same three steps.
 
