@@ -3,7 +3,6 @@ title: RJ Visuals gets a bold new look
 date: 2026-12-26
 category: Photography
 brand: RJ Visuals
-featured: true
 summary: The Las Vegas family and personal brand photographer has a warm new website, with more room for families and for the people behind small businesses.
 image: portrait-man
 image_alt: A smiling man in a leather jacket, photographed by RJ Visuals
