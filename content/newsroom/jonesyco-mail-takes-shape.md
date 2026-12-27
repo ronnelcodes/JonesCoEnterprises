@@ -6,6 +6,7 @@ brand: JonesyCo Mail
 summary: A new email workspace is being built to let each JonesyCo brand write, design, and plan newsletters in its own voice.
 image: https://images.unsplash.com/photo-1778790891354-5daafd82a619?auto=format&fit=crop&q=75&w=1600
 image_alt: Shop owner smiling with a customer at the counter
+image_position: 50% 18%
 link: /divisions/
 link_text: Meet the JonesyCo brands
 published: true
