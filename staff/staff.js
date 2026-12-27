@@ -87,18 +87,18 @@ function guides(id){
   show(el('div',{class:'head'},el('div',{},el('h1',{},'Guides'),el('p',{class:'lede'},'How we do things, written down.')),add('guide','Add a guide')),el('div',{class:'sheet links guides'},list.length?el('ul',{},list.map(p=>el('li',{},el('a',{href:'#guides/'+p.id},p.title,el('small',{},'Updated '+date(p.updated_at)))))):el('p',{class:'muted'},isAdmin()?'No guides yet. Good first ones: how to request time off, who to call, and how to answer customer email.':'No guides yet.')));
 }
 const BRANDS=[
- ['JonesyCo Enterprises','Creativity. Community. Impact.',0,'Royal Gold D99A2E,Antique Gold B87312,Royal Purple 6A2CA0,Midnight Navy 0D1326,Platinum F2F2F2,Pure White FFFFFF'],
- ['JonesyCo Mail','',0,'Forest Green 174D35,Growth Lime 82C341,Soft Sage DCEBCF,Warm Cream F8F5EA,Digital Charcoal 24332B,Pure White FFFFFF'],
- ['Ronn Voyage','',0,'Midnight Navy 0A1E3F,Ocean Teal 0E9BAE,Sunset Coral FF5A5F,Tropical Pink E91E63,Golden Sand F6E7BA,Sea Foam F0F4F7,Pure White FFFFFF'],
- ['Phoenix Pride Project','',0,'Flame Orange FF6B35,Deep Plum 5D2E8C,Pride Gold FFC857,Healing Teal 3FB8AF,Charcoal 2E2E2E,Soft Pearl White FAFAF7'],
- ['Teejaye Deloach','',0,'Deep Ocean Green 078D70,Turquoise 26CEAA,Mint Green 98E8C1,Pure White FFFFFF,Sky Blue 7BADE2,Indigo 5049CC,Deep Violet 3D1A78'],
- ['RJ Visuals','Las Vegas Family & Personal Brand Photographer.',1,'Signature Slate 293B46,Warm Copper B66A50,Portrait Beige D5B9A3,Soft Linen E7D9CB,Gallery Cream F8F4EE,Studio Charcoal 252525'],
- ['The Reader Room','',1,'Literary Terracotta A44A32,Clay D18B63,Parchment E9D5B5,Library Brown 49352B,Paper Ivory FAF6ED'],
- ['The Scented Gent LV','',1,'Espresso 30231D,Copper B87333,Sandalwood C6A58B,Warm Stone 8D8982,Cashmere Cream F1E7DA'],
- ['Silver State Notary Co.','',1,'Authority Blue 164B7A,Steel Blue 4E88B7,Nevada Silver A8B2BD,Graphite 343C44,Document Gray F1F4F7,Pure White FFFFFF'],
- ['Vibe & Vision Collective','Create Freely. Connect Authentically.',1,'Electric Green 39FF14,Electric Magenta D6007F,Ultra Violet 7540EE,Creative Black 181818,Canvas White F5F5F0']];
+ ['JonesyCo Enterprises','Creativity. Community. Impact.','Royal Gold D99A2E,Antique Gold B87312,Royal Purple 6A2CA0,Midnight Navy 0D1326,Platinum F2F2F2,Pure White FFFFFF'],
+ ['JonesyCo Mail','','Forest Green 174D35,Growth Lime 82C341,Soft Sage DCEBCF,Warm Cream F8F5EA,Digital Charcoal 24332B,Pure White FFFFFF'],
+ ['Ronn Voyage','','Midnight Navy 0A1E3F,Ocean Teal 0E9BAE,Sunset Coral FF5A5F,Tropical Pink E91E63,Golden Sand F6E7BA,Sea Foam F0F4F7,Pure White FFFFFF'],
+ ['Phoenix Pride Project','','Flame Orange FF6B35,Deep Plum 5D2E8C,Pride Gold FFC857,Healing Teal 3FB8AF,Charcoal 2E2E2E,Soft Pearl White FAFAF7'],
+ ['Teejaye Deloach','','Deep Ocean Green 078D70,Turquoise 26CEAA,Mint Green 98E8C1,Pure White FFFFFF,Sky Blue 7BADE2,Indigo 5049CC,Deep Violet 3D1A78'],
+ ['RJ Visuals','Las Vegas Family & Personal Brand Photographer.','Signature Slate 293B46,Warm Copper B66A50,Portrait Beige D5B9A3,Soft Linen E7D9CB,Gallery Cream F8F4EE,Studio Charcoal 252525'],
+ ['The Reader Room','','Literary Terracotta A44A32,Clay D18B63,Parchment E9D5B5,Library Brown 49352B,Paper Ivory FAF6ED'],
+ ['The Scented Gent LV','','Espresso 30231D,Copper B87333,Sandalwood C6A58B,Warm Stone 8D8982,Cashmere Cream F1E7DA'],
+ ['Silver State Notary Co.','','Authority Blue 164B7A,Steel Blue 4E88B7,Nevada Silver A8B2BD,Graphite 343C44,Document Gray F1F4F7,Pure White FFFFFF'],
+ ['Vibe & Vision Collective','Create Freely. Connect Authentically.','Electric Green 39FF14,Electric Magenta D6007F,Ultra Violet 7540EE,Creative Black 181818,Canvas White F5F5F0']];
 function brands(){
-  show(el('div',{class:'head'},el('div',{},el('h1',{},'Brand standards'),el('p',{class:'lede'},'Select a color to copy its code.'))),BRANDS.map(([name,line,proposed,colors])=>el('section',{class:'std'},el('h2',{},name),line&&el('p',{class:'muted'},line),proposed?el('p',{class:'stage'},'Proposed colors, waiting for final approval'):null,el('ul',{},colors.split(',').map(c=>{const hex='#'+c.slice(-6),label=c.slice(0,-7);return el('li',{},el('button',{type:'button',class:'sw',onclick:async()=>{try{await navigator.clipboard.writeText(hex);say(label+' '+hex+' copied.')}catch{say(label+' is '+hex)}}},el('i',{style:'background:'+hex}),el('b',{},label),hex))})))));
+  show(el('div',{class:'head'},el('div',{},el('h1',{},'Brand standards'),el('p',{class:'lede'},'Select a color to copy its code.'))),BRANDS.map(([name,line,colors])=>el('section',{class:'std'},el('h2',{},name),line&&el('p',{class:'muted'},line),el('ul',{},colors.split(',').map(c=>{const hex='#'+c.slice(-6),label=c.slice(0,-7);return el('li',{},el('button',{type:'button',class:'sw',onclick:async()=>{try{await navigator.clipboard.writeText(hex);say(label+' '+hex+' copied.')}catch{say(label+' is '+hex)}}},el('i',{style:'background:'+hex}),el('b',{},label),hex))})))));
 }
 function people(shared){
   const act=(path,data,done)=>async()=>{try{const r=await api(path,data);await reload();done?done(r):(people(),say('Saved.'))}catch(x){say(x.message)}};
