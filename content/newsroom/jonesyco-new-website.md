@@ -9,7 +9,6 @@ image_alt: A couple smiling together beside a fountain, photographed by RJ Visua
 image_position: 50% 30%
 link: /brands/
 link_text: Explore the brands
-featured: true
 published: true
 ---
 JonesyCo Enterprises has a new home online. The redesigned jonesycoent.com is live, with a photo-led layout made to introduce the people, places, and work behind the company.
