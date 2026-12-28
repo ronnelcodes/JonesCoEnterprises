@@ -93,7 +93,7 @@ const BRANDS=[
  ['Phoenix Pride Project','','Flame Orange FF6B35,Deep Plum 5D2E8C,Pride Gold FFC857,Healing Teal 3FB8AF,Charcoal 2E2E2E,Soft Pearl White FAFAF7'],
  ['Teejaye Deloach','','Deep Ocean Green 078D70,Turquoise 26CEAA,Mint Green 98E8C1,Pure White FFFFFF,Sky Blue 7BADE2,Indigo 5049CC,Deep Violet 3D1A78'],
  ['RJ Visuals','Las Vegas Family & Personal Brand Photographer.','Signature Slate 293B46,Warm Copper B66A50,Portrait Beige D5B9A3,Soft Linen E7D9CB,Gallery Cream F8F4EE,Studio Charcoal 252525'],
- ['The Reader Room','','Literary Terracotta A44A32,Clay D18B63,Parchment E9D5B5,Library Brown 49352B,Paper Ivory FAF6ED'],
+ ['The Draft Shelf','','Literary Terracotta A44A32,Clay D18B63,Parchment E9D5B5,Library Brown 49352B,Paper Ivory FAF6ED'],
  ['The Scented Gent LV','','Espresso 30231D,Copper B87333,Sandalwood C6A58B,Warm Stone 8D8982,Cashmere Cream F1E7DA'],
  ['Silver State Notary Co.','','Authority Blue 164B7A,Steel Blue 4E88B7,Nevada Silver A8B2BD,Graphite 343C44,Document Gray F1F4F7,Pure White FFFFFF'],
  ['Vibe & Vision Collective','Create Freely. Connect Authentically.','Electric Green 39FF14,Electric Magenta D6007F,Ultra Violet 7540EE,Creative Black 181818,Canvas White F5F5F0']];
