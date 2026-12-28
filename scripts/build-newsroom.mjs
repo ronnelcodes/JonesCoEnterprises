@@ -6,7 +6,8 @@ const SITE = 'https://jonesycoent.com';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const safeUrl = u => /^(https?:\/\/|\/|#|mailto:)/.test(u) ? u : '#';
-const longDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const noon = d => new Date((d.length === 7 ? d + '-01' : d) + 'T12:00:00Z');
+const longDate = d => noon(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', ...(d.length === 7 ? {} : { day: 'numeric' }), timeZone: 'UTC' });
 
 function readStory(file) {
   const raw = readFileSync(`content/newsroom/${file}`, 'utf8').replace(/\r\n/g, '\n');
@@ -19,7 +20,7 @@ function readStory(file) {
   }
   if (s.published !== 'true') return null;
   for (const key of ['title', 'date', 'category', 'summary']) if (!s[key]) throw new Error(`${file}: "${key}" is missing.`);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(s.date) || isNaN(new Date(s.date))) throw new Error(`${file}: the date must look like 2026-12-31.`);
+  if (!/^\d{4}-\d{2}(-\d{2})?$/.test(s.date) || isNaN(new Date(s.date))) throw new Error(`${file}: the date must look like 2026-12-31, or 2026-12 for a month only.`);
   s.body = m[2].trim();
   s.minutes = Math.max(1, Math.round(s.body.split(/\s+/).length / 220));
   return s;
@@ -98,7 +99,7 @@ ${more.length ? `<section class="section pearl"><div class="wrap"><div class="se
 // Feed for news readers
 writeFileSync('newsroom/feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>JonesyCo Newsroom</title><link>${SITE}/newsroom/</link><description>News from JonesyCo Enterprises</description>
-${all.slice(0, 30).map(s => `<item><title>${esc(s.title)}</title><link>${SITE}${url(s)}</link><guid>${SITE}${url(s)}</guid><pubDate>${new Date(s.date + 'T12:00:00Z').toUTCString()}</pubDate><description>${esc(s.summary)}</description></item>`).join('\n')}
+${all.slice(0, 30).map(s => `<item><title>${esc(s.title)}</title><link>${SITE}${url(s)}</link><guid>${SITE}${url(s)}</guid><pubDate>${noon(s.date).toUTCString()}</pubDate><description>${esc(s.summary)}</description></item>`).join('\n')}
 </channel></rss>
 `);
 

@@ -8,7 +8,7 @@
 
 | Field | What it does |
 |---|---|
-| title, date, category, summary | Required. Date format is 2026-12-31. |
+| title, date, category, summary | Required. Date format is 2026-12-31, or 2026-12 when only the month is known. |
 | brand | The brand the story is about. |
 | image | A photo name from assets/images/photos (such as `cruise-deck`), or a full path such as `/assets/images/news/my-photo.jpg`. |
 | image_alt | A short description of the photo. |
