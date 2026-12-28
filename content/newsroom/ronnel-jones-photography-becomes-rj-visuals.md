@@ -3,7 +3,7 @@ title: Ronnel Jones Photography becomes RJ Visuals
 date: 2025-06-07
 category: Photography
 brand: RJ Visuals
-summary: The photography business Ronnel Jones started in 2013 was rebranded as RJ Visuals on June 7, 2025.
+summary: Twelve years after it began, and more than four years after it went quiet, the photography business came back with a new name and the same belief.
 image: couple-embrace
 image_alt: A smiling woman holding her partner's arm, photographed by Ronnel Jones
 image_position: 50% 60%
@@ -11,10 +11,18 @@ link: https://www.rjvisuals.online
 link_text: Visit RJ Visuals
 published: true
 ---
-Ronnel Jones Photography was rebranded as RJ Visuals on June 7, 2025.
+On Saturday, June 7, 2025, a twelve-year-old photography business got a new name.
 
-The new name followed a quiet stretch that began in [January 2021](/newsroom/ronnel-jones-photography-goes-dark/), when Ronnel worked only with personal clients from his own network. The business itself goes back to [April 2013](/newsroom/ronnel-jones-photography-starts/).
+Ronnel Jones Photography had [started in 2013](/newsroom/ronnel-jones-photography-starts/) and [gone dark in 2021](/newsroom/ronnel-jones-photography-goes-dark/), when Ronnel limited his work to people in his own network. Now it was RJ Visuals.
 
-## The belief behind it
+## Same initials, wider door
 
-RJ Visuals is built on one simple idea: photos should not feel stiff or forced. Clients do not need to know how to pose. They only need to show up as themselves.
+The new name kept a piece of the old one. The R and the J are still Ronnel Jones. What changed is the word that follows. "Visuals" leaves room for more than a portrait on a wall: images for a small business, a profile, a website, and all the places people meet you first.
+
+The families and couples came along too. So did the belief the work was built on. RJ Visuals puts it in one line: come as you are, leave seen.
+
+## A busy few days
+
+The rebrand did not happen alone. Two days earlier, the idea for [Vibe & Vision Collective](/newsroom/vibe-and-vision-begins/) had taken hold. The day after, planning began for [Phoenix Pride Project](/newsroom/phoenix-pride-project-begins/).
+
+One was for artists. One was for survivors. One was for anyone who has ever dreaded having their picture taken. All three came from the same place, a conviction that people deserve to be welcomed as they are.
