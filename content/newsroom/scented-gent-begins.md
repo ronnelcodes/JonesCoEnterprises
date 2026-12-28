@@ -13,10 +13,8 @@ published: true
 ---
 The Scented Gent LV goes back to August 25, 2016, when Ronnel Jones signed up with Scentsy. He did it to support a friend from church, without a marketing plan or a business strategy.
 
-## A second chance
+## What came next
 
-His involvement faded, and he stepped away. In 2024 he came back and approached it differently, learning the products and finding out what he enjoyed about them. That second chance grew into The Scented Gent LV.
-
-The idea at the center of it is simple: scent is memory, memory is meaning, and meaning is connection.
+The business went dark [a year later](/newsroom/scented-gent-goes-dark/), then re-emerged on [March 1, 2024](/newsroom/scented-gent-returns/). That second chance grew into The Scented Gent LV.
 
 The Scented Gent LV is independently owned and operated by Ronnel Jones, a Scentsy Fragrance Consultant in Las Vegas. It is not a Scentsy corporate website.
