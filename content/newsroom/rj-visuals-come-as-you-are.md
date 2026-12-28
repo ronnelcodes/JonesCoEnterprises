@@ -9,7 +9,7 @@ image_alt: A smiling couple embracing in a garden, photographed by RJ Visuals
 image_position: 50% 22%
 link: https://www.rjvisuals.online
 link_text: Visit RJ Visuals
-published: true
+published: false
 ---
 RJ Visuals is an inclusive portrait photography brand based in Las Vegas. Its promise fits in one line: come as you are, leave seen.
 

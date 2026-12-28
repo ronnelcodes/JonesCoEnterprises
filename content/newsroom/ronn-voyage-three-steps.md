@@ -9,7 +9,7 @@ image_alt: A cruise ship deck at sunset over open water
 image_position: 70% 50%
 link: https://www.ronnvoyage.com
 link_text: Visit Ronn Voyage
-published: true
+published: false
 ---
 Ronn Voyage is the JonesyCo travel brand, led from Las Vegas by Ronnel Jones, an independent travel advisor affiliated with Main Street Travel. It focuses on Disney vacations, cruises, Hawaii, and Las Vegas, along with custom getaways.
 
