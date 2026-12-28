@@ -19,7 +19,7 @@ National hotline numbers sit at the top of the page, along with a quick exit but
 
 ## What is being built
 
-The Las Vegas nonprofit in formation is planning pathways to education, work, healing, and stable housing for LGBTQ+ youth and young adult survivors of trafficking. It is looking for board members, community partners, and volunteers.
+The Las Vegas nonprofit in formation is planning pathways to education, work, healing, and stable housing for LGBTQ+ young adult survivors of trafficking. It is looking for board members, community partners, and volunteers.
 
 "Community should be more than a place where someone is accepted," says founder Ronnel Jones. "It should be a force that helps them rebuild, dream, and rise."
 
