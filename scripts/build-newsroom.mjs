@@ -41,7 +41,7 @@ const body = text => text.split(/\n{2,}/).map(block => {
 function photo(s, sizes, eager) {
   if (!s.image) return '';
   const style = s.image_position ? ` style="object-position:${esc(s.image_position)}"` : '';
-  const cls = ['closeted-hearts', 'borrowed-for-the-holidays'].includes(s.image) ? ' class="book"' : '';
+  const cls = ['closeted-hearts', 'borrowed-for-the-holidays'].includes(s.image) ? ' class="book"' : s.image.endsWith('-letter') ? ' class="letter"' : '';
   const load = eager ? 'fetchpriority="high"' : 'loading="lazy"';
   const src = s.image.includes('/') ? `src="${safeUrl(s.image)}"`
     : `src="/assets/images/photos/${esc(s.image)}-1800.webp" srcset="/assets/images/photos/${esc(s.image)}-800.webp 800w, /assets/images/photos/${esc(s.image)}-1800.webp 1800w" sizes="${sizes}"`;

@@ -3,7 +3,7 @@ title: Ronnel Jones Photography becomes RJ Visuals
 date: 2025-06-07
 category: Photography
 brand: RJ Visuals
-summary: Twelve years after it began, and more than four years after it went quiet, the photography business came back with a new name and the same belief.
+summary: Twelve years after it began, and three years after it went quiet, the photography business came back with a new name and the same belief.
 image: couple-embrace
 image_alt: A smiling woman holding her partner's arm, photographed by Ronnel Jones
 image_position: 50% 60%
@@ -13,7 +13,7 @@ published: true
 ---
 On Saturday, June 7, 2025, a twelve-year-old photography business got a new name.
 
-Ronnel Jones Photography had [started in 2013](/newsroom/ronnel-jones-photography-starts/) and [gone dark in 2021](/newsroom/ronnel-jones-photography-goes-dark/), when Ronnel limited his work to people in his own network. Now it was RJ Visuals.
+Ronnel Jones Photography had [started in 2013](/newsroom/ronnel-jones-photography-starts/) and [gone dark in March 2022](/newsroom/ronnel-jones-photography-goes-dark/), when Ronnel retired the name and kept photographing only people in his own network. Now it was RJ Visuals.
 
 ## Same initials, wider door
 

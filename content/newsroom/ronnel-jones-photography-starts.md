@@ -25,4 +25,4 @@ Plenty of people walk into a session already sure they are bad at being photogra
 
 Putting your own name on your work is a promise. If the picture is good, everyone knows who to thank. If it is not, everyone knows that too.
 
-Ronnel kept that name on the business for the next twelve years. There would be [a long quiet stretch](/newsroom/ronnel-jones-photography-goes-dark/) in the middle, and eventually [a new name](/newsroom/ronnel-jones-photography-becomes-rj-visuals/). But the idea that people should feel welcomed and seen, which now runs through every JonesyCo brand, was there first, behind a camera, in the spring of 2013.
+Ronnel kept that name on the business for nine years. Then came [a letter and a long quiet stretch](/newsroom/ronnel-jones-photography-goes-dark/), and eventually [a new name](/newsroom/ronnel-jones-photography-becomes-rj-visuals/). But the idea that people should feel welcomed and seen, which now runs through every JonesyCo brand, was there first, behind a camera, in the spring of 2013.
