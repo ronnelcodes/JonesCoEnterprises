@@ -56,7 +56,7 @@ const feature = list => `<div class="feature"><article class="feature-lead"><a c
 
 const template = readFileSync('scripts/newsroom-template.html', 'utf8');
 const page = v => template.replace(/\{\{(\w+)\}\}/g, (_, k) => v[k] ?? '');
-const imageUrl = s => SITE + (s.image && s.image.includes('/') && s.image.startsWith('/') ? s.image : '/assets/images/photos/share.jpg');
+const imageUrl = s => !s.image ? SITE + '/assets/images/photos/share.jpg' : s.image.startsWith('/') ? SITE + s.image : /^https?:/.test(s.image) ? s.image : `${SITE}/assets/images/photos/${s.image}-1800.webp`;
 
 const all = readdirSync('content/newsroom').filter(f => f.endsWith('.md') && f !== 'README.md').map(readStory).filter(Boolean)
   .sort((a, b) => b.date.localeCompare(a.date) || (b.featured === 'true') - (a.featured === 'true') || a.slug.localeCompare(b.slug));
@@ -83,7 +83,7 @@ writeFileSync('newsroom/index.html', page({
 for (const s of all) {
   const more = ordered.filter(x => x !== s).sort((a, b) => (b.category === s.category) - (a.category === s.category)).slice(0, 3);
   const outside = /^http/.test(s.link || '');
-  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: s.title, datePublished: s.date, description: s.summary, image: imageUrl(s), author: { '@type': 'Organization', name: 'JonesyCo Enterprises' }, publisher: { '@type': 'Organization', name: 'JonesyCo Enterprises' }, mainEntityOfPage: SITE + url(s) }).replace(/</g, '\\u003c');
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: s.title, datePublished: s.date, description: s.summary, image: imageUrl(s), author: { '@type': 'Organization', name: 'JonesyCo Enterprises' }, publisher: { '@type': 'Organization', '@id': SITE + '/#organization', name: 'JonesyCo Enterprises', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/assets/images/favicon-512x512.png' } }, mainEntityOfPage: SITE + url(s) }).replace(/</g, '\\u003c');
   mkdirSync(`newsroom/${s.slug}`, { recursive: true });
   writeFileSync(`newsroom/${s.slug}/index.html`, page({
     title: `${esc(s.title)} | JonesyCo Newsroom`, description: esc(s.summary), canonical: SITE + url(s), type: 'article', image: imageUrl(s), current: '',
